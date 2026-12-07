@@ -109,6 +109,16 @@ widgets:
         - name: type
           value: Group
         groupName: alerts
+      - name: firmwareGroup
+        label: Firmware updates group
+        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia} gives the sheet rows.
+        type: TEXT
+        default: gFirmwareUpdates
+        context: item
+        filterCriteria:
+        - name: type
+          value: Group
+        groupName: alerts
       - name: humidityGroup
         label: Humidity group
         description: Group of humidity items; per-item metadata 'thresholds' {orange, red}.
@@ -178,7 +188,7 @@ widgets:
         label: Behaviour
       - name: doorbell
         label: Doorbell
-    timestamp: Oct 17, 2026, 11:39:18 AM
+    timestamp: Dec 7, 2026, 4:55:52 PM
     component: f7-card
     config:
       style:
@@ -368,6 +378,7 @@ widgets:
               smokeActiveItem: =props.smokeActiveItem
               weatherWarningsGroup: =props.weatherWarningsGroup
               batteryGroup: =props.batteryGroup
+              firmwareGroup: =props.firmwareGroup
               humidityGroup: =props.humidityGroup
               thingsGroup: =props.thingsGroup
               pickupsGroup: =props.pickupsGroup
@@ -412,6 +423,16 @@ widgets:
         description: Group of *_LowBattery switches; its COUNT state drives the chip.
         type: TEXT
         default: gBatteryWarnings
+        context: item
+        filterCriteria:
+        - name: type
+          value: Group
+        groupName: alerts
+      - name: firmwareGroup
+        label: Firmware updates group
+        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia} gives the sheet rows.
+        type: TEXT
+        default: gFirmwareUpdates
         context: item
         filterCriteria:
         - name: type
@@ -489,7 +510,7 @@ widgets:
         label: Alert sources
       - name: doorbell
         label: Doorbell
-    timestamp: Oct 17, 2026, 11:39:18 AM
+    timestamp: Dec 7, 2026, 4:55:52 PM
     component: f7-row
     config:
       style:
@@ -707,6 +728,63 @@ widgets:
                             color: '#d97706'
       - component: oh-repeater
         config:
+          for: f
+          groupItem: =props.firmwareGroup
+          sourceType: itemsInGroup
+          fragment: true
+          map: '({i: loop.f.name, n: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.device : loop.f.label, l: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.location : '''', u: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateVia) ? loop.f.metadata.display.config.updateVia : ''''})'
+          fetchMetadata: display
+        slots:
+          default:
+          - component: oh-repeater
+            config:
+              for: c
+              sourceType: array
+              in: '=(Number(items[props.firmwareGroup].state)>0 && loop.f_idx==0) ? [1] : []'
+              fragment: true
+            slots:
+              default:
+              - component: oh-link
+                config:
+                  action: sheet
+                  actionModal: widget:home_firmware_updates
+                  actionModalConfig:
+                    rows: =loop.f_source
+                  style:
+                    color: inherit
+                    display: block
+                    text-decoration: none
+                slots:
+                  default:
+                  - component: f7-row
+                    config:
+                      style:
+                        display: inline-flex
+                        align-items: center
+                        gap: 6px
+                        margin: '0'
+                        padding: 5px 12px
+                        border-radius: 16px
+                        color: '#2563eb'
+                        background: 'color-mix(in srgb, #2563eb 16%, transparent)'
+                    slots:
+                      default:
+                      - component: oh-icon
+                        config:
+                          icon: f7:arrow_down_circle
+                          style:
+                            font-size: 14px
+                            color: '#2563eb'
+                      - component: Label
+                        config:
+                          text: =Number(items[props.firmwareGroup].state)
+                          style:
+                            font-size: 12px
+                            font-weight: '600'
+                            white-space: nowrap
+                            color: '#2563eb'
+      - component: oh-repeater
+        config:
           for: h
           groupItem: =props.humidityGroup
           sourceType: itemsInGroup
@@ -914,6 +992,53 @@ widgets:
                   title: =loop.r.n
                   subtitle: =loop.r.l
                   after: Low
+  home_firmware_updates:
+    tags:
+    - home
+    props:
+      parameters:
+      - name: rows
+        label: Rows
+        description: 'Array of {i: firmware-update switch, n: device, l: location, u: where to install}; supplied by home_hero_alerts.'
+        type: TEXT
+      parameterGroups: []
+    timestamp: Dec 7, 2026, 4:55:52 PM
+    component: f7-block
+    config:
+      label: Firmware updates
+      style:
+        height: auto
+        max-height: 88vh
+        --f7-sheet-height: auto
+        margin: '0'
+        padding: '0'
+        background: var(--f7-page-bg-color)
+    slots:
+      default:
+      - component: oh-list
+        config:
+          inset: true
+          strong: true
+          mediaList: true
+          style:
+            margin: 16px 16px 24px
+        slots:
+          default:
+          - component: oh-repeater
+            config:
+              for: r
+              sourceType: array
+              in: =props.rows
+              filter: items[loop.r.i].state === 'ON'
+            slots:
+              default:
+              - component: oh-list-item
+                config:
+                  icon: f7:arrow_down_circle
+                  iconColor: blue
+                  title: =loop.r.n
+                  subtitle: =loop.r.l
+                  after: =loop.r.u
   home_offline_devices:
     tags:
     - home

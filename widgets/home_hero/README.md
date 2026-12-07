@@ -19,13 +19,13 @@ defaults, so a page needs no config: add `widget:home_hero` in a full-width grid
 | | `showSunTimes` | `true` | Show sunrise/sunset |
 | | `name` | empty | Appended to the greeting |
 | Doorbell | `doorbellLabelItem`, `doorbellTimeItem`, `doorbellSnapshotFolder`, `doorbellMinutes` | `GF_Entryway_Doorbell_LastEventLabel`, `…_LastEventTime`, `doorbell`, `10` | Chip "Person at the front door · 3 min ago" for N minutes after an event; tap opens the 4 latest snapshots (`snapshot.jpg`, `snapshot_1..3.jpg` in the folder, see doorbell_card) fullscreen. Empty time item = no chip |
-| Alerts | `smokeGroup`, `weatherWarningsGroup`, `batteryGroup`, `humidityGroup`, `thingsGroup`, `pickupsGroup` | `gSmokeAlerts`, `gWeatherWarnings`, `gBatteryWarnings`, `gHumidityWarnings`, `gThingWarnings`, `gWastePickups` | Passed to `home_hero_alerts` |
+| Alerts | `smokeGroup`, `weatherWarningsGroup`, `batteryGroup`, `firmwareGroup`, `humidityGroup`, `thingsGroup`, `pickupsGroup` | `gSmokeAlerts`, `gWeatherWarnings`, `gBatteryWarnings`, `gFirmwareUpdates`, `gHumidityWarnings`, `gThingWarnings`, `gWastePickups` | Passed to `home_hero_alerts`. `firmwareGroup` members are Switches (ON = update available) with `display` metadata `{device, location, updateVia}`; `updateVia` (e.g. `Shelly app`) is shown at the right of each sheet row |
 | | `smokeActiveItem` | `SmokeAlarm_Active` | Switch that stays ON after a smoke alarm until it is cleared. The smoke chip shows while it is ON ("False alarm?" once the detectors are quiet); a tap asks for confirmation and sends OFF. Empty = chip only during the alarm, no action |
 
 Look and feel (colours, chip order, greeting hours) is deliberately not configurable.
 
 ## Widget family — install all of these together
-One logical widget, five definitions, all in [`widgets.yaml`](widgets.yaml) (openHAB's multi-widget `widgets:` map
+One logical widget, six definitions, all in [`widgets.yaml`](widgets.yaml) (openHAB's multi-widget `widgets:` map
 format; each key is the widget UID). Main UI has no include mechanism and bottom sheets must be separate widgets. In the
 widget editor create one widget per key (UID = key) and paste that entry's body. Only `home_hero` is placed on a page.
 
@@ -35,6 +35,7 @@ widget editor create one widget per key (UID = key) and paste that entry's body.
 | `home_hero_alerts` | chip row |
 | `home_offline_devices` | offline sheet |
 | `home_low_batteries` | battery sheet |
+| `home_firmware_updates` | firmware-update sheet |
 | `home_humidity` | humidity sheet |
 
 Also needs the waste widgets (`waste_pickup_chips`, `waste_pickup_schedule`, `waste_pickup_row`) from
@@ -43,12 +44,16 @@ Also needs the waste widgets (`waste_pickup_chips`, `waste_pickup_schedule`, `wa
 (`{}` is enough) or the editor shows no props.
 
 ## How it fits together
-`home_hero` embeds `home_hero_alerts` (the chip row). Chips open bottom sheets: `home_low_batteries`, `home_humidity`,
+`home_hero` embeds `home_hero_alerts` (the chip row). Chips open bottom sheets: `home_low_batteries`, `home_firmware_updates`, `home_humidity`,
 `home_offline_devices` and, for waste, `waste_pickup_schedule`; the doorbell chip opens the latest doorbell snapshots in the fullscreen photo browser. The
 chips' data is prefetched with the page, so sheets open instantly. Chips and rows render through repeaters, so the page
 editor shows exactly the chips that are currently active instead of every variant.
 
 ## Changelog
+
+### Version 2.1.0
+
+- Alerts: new firmware-update chip (blue, download icon + count) for the new prop `firmwareGroup` (default `gFirmwareUpdates`); a tap opens the new `home_firmware_updates` sheet listing each device, its location and where to install the update
 
 ### Version 2.0.0
 

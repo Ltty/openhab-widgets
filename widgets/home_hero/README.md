@@ -19,7 +19,7 @@ defaults, so a page needs no config: add `widget:home_hero` in a full-width grid
 | | `showSunTimes` | `true` | Show sunrise/sunset |
 | | `name` | empty | Appended to the greeting |
 | Doorbell | `doorbellLabelItem`, `doorbellTimeItem`, `doorbellSnapshotFolder`, `doorbellMinutes` | `GF_Entryway_Doorbell_LastEventLabel`, `…_LastEventTime`, `doorbell`, `10` | Chip "Person at the front door · 3 min ago" for N minutes after an event; tap opens the 4 latest snapshots (`snapshot.jpg`, `snapshot_1..3.jpg` in the folder, see doorbell_card) fullscreen. Empty time item = no chip |
-| Alerts | `smokeGroup`, `weatherWarningsGroup`, `batteryGroup`, `firmwareGroup`, `humidityGroup`, `thingsGroup`, `pickupsGroup` | `gSmokeAlerts`, `gWeatherWarnings`, `gBatteryWarnings`, `gFirmwareUpdates`, `gHumidityWarnings`, `gThingWarnings`, `gWastePickups` | Passed to `home_hero_alerts`. `firmwareGroup` members are Switches (ON = update available) with `display` metadata `{device, location, updateVia}`; `updateVia` (e.g. `Shelly app`) is shown at the right of each sheet row |
+| Alerts | `smokeGroup`, `weatherWarningsGroup`, `batteryGroup`, `firmwareGroup`, `humidityGroup`, `thingsGroup`, `pickupsGroup` | `gSmokeAlerts`, `gWeatherWarnings`, `gBatteryWarnings`, `gFirmwareUpdates`, `gHumidityWarnings`, `gThingWarnings`, `gWastePickups` | Passed to `home_hero_alerts`. `firmwareGroup` members are Switches (ON = update available) with `display` metadata `{device, location, updateVia, updateUrl}`; `updateVia` (e.g. `Shelly Manager`) is shown at the right of each sheet row, and a row with `updateUrl` opens that page when tapped |
 | | `smokeActiveItem` | `SmokeAlarm_Active` | Switch that stays ON after a smoke alarm until it is cleared. The smoke chip shows while it is ON ("False alarm?" once the detectors are quiet); a tap asks for confirmation and sends OFF. Empty = chip only during the alarm, no action |
 
 Look and feel (colours, chip order, greeting hours) is deliberately not configurable.
@@ -50,6 +50,10 @@ chips' data is prefetched with the page, so sheets open instantly. Chips and row
 editor shows exactly the chips that are currently active instead of every variant.
 
 ## Changelog
+
+### Version 2.2.0
+
+- Firmware sheet: a row whose item has `updateUrl` in its `display` metadata opens that page when tapped (e.g. the Shelly binding's Shelly Manager)
 
 ### Version 2.1.0
 

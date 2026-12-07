@@ -111,7 +111,7 @@ widgets:
         groupName: alerts
       - name: firmwareGroup
         label: Firmware updates group
-        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia} gives the sheet rows.
+        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia, updateUrl} gives the sheet rows; a row with updateUrl opens that page.
         type: TEXT
         default: gFirmwareUpdates
         context: item
@@ -430,7 +430,7 @@ widgets:
         groupName: alerts
       - name: firmwareGroup
         label: Firmware updates group
-        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia} gives the sheet rows.
+        description: Group of *_FirmwareUpdate switches (ON = update available); its COUNT state drives the chip. Metadata 'display' {device, location, updateVia, updateUrl} gives the sheet rows; a row with updateUrl opens that page.
         type: TEXT
         default: gFirmwareUpdates
         context: item
@@ -510,7 +510,7 @@ widgets:
         label: Alert sources
       - name: doorbell
         label: Doorbell
-    timestamp: Dec 7, 2026, 4:55:52 PM
+    timestamp: Dec 7, 2026, 6:20:15 PM
     component: f7-row
     config:
       style:
@@ -732,7 +732,7 @@ widgets:
           groupItem: =props.firmwareGroup
           sourceType: itemsInGroup
           fragment: true
-          map: '({i: loop.f.name, n: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.device : loop.f.label, l: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.location : '''', u: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateVia) ? loop.f.metadata.display.config.updateVia : ''''})'
+          map: '({i: loop.f.name, n: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.device : loop.f.label, l: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.location : '''', u: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateVia) ? loop.f.metadata.display.config.updateVia : '''', w: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateUrl) ? loop.f.metadata.display.config.updateUrl : ''''})'
           fetchMetadata: display
         slots:
           default:
@@ -999,10 +999,10 @@ widgets:
       parameters:
       - name: rows
         label: Rows
-        description: 'Array of {i: firmware-update switch, n: device, l: location, u: where to install}; supplied by home_hero_alerts.'
+        description: 'Array of {i: firmware-update switch, n: device, l: location, u: where to install, w: optional install page URL}; supplied by home_hero_alerts.'
         type: TEXT
       parameterGroups: []
-    timestamp: Dec 7, 2026, 4:55:52 PM
+    timestamp: Dec 7, 2026, 6:20:15 PM
     component: f7-block
     config:
       label: Firmware updates
@@ -1039,6 +1039,8 @@ widgets:
                   title: =loop.r.n
                   subtitle: =loop.r.l
                   after: =loop.r.u
+                  action: '=loop.r.w ? ''url'' : '''''
+                  actionUrl: =loop.r.w
   home_offline_devices:
     tags:
     - home

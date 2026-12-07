@@ -14,7 +14,7 @@ props:
     groupName: source
   - name: firmwareGroup
     label: Firmware updates group
-    description: Group of firmware-update Switch items (ON = update available); metadata 'display' {device, location, updateVia} gives the rows.
+    description: Group of firmware-update Switch items (ON = update available); metadata 'display' {device, location, updateVia, updateUrl} gives the rows; a row with updateUrl opens that page.
     type: TEXT
     required: false
     context: item
@@ -31,7 +31,7 @@ props:
   parameterGroups:
   - name: source
     label: Sources
-timestamp: Dec 7, 2026, 4:56:31 PM
+timestamp: Dec 7, 2026, 6:20:15 PM
 component: f7-row
 config:
   style:
@@ -126,7 +126,7 @@ slots:
       sourceType: itemsInGroup
       fragment: true
       fetchMetadata: display
-      map: '({i: loop.f.name, n: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.device : loop.f.label, l: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.location : '''', u: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateVia) ? loop.f.metadata.display.config.updateVia : ''''})'
+      map: '({i: loop.f.name, n: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.device : loop.f.label, l: (loop.f.metadata && loop.f.metadata.display) ? loop.f.metadata.display.config.location : '''', u: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateVia) ? loop.f.metadata.display.config.updateVia : '''', w: (loop.f.metadata && loop.f.metadata.display && loop.f.metadata.display.config.updateUrl) ? loop.f.metadata.display.config.updateUrl : ''''})'
     slots:
       default:
       - component: oh-repeater
@@ -199,6 +199,8 @@ slots:
                               title: =loop.r.n
                               subtitle: =loop.r.l
                               after: =loop.r.u
+                              action: '=loop.r.w ? ''url'' : '''''
+                              actionUrl: =loop.r.w
                               iconSize: 22
   - component: oh-repeater
     config:

@@ -1,16 +1,21 @@
-# device_status_card — low batteries and offline devices
+# device_status_card — low batteries, firmware updates and offline devices
 
 ![low batteries and offline devices](screenshots/card.png)
 
-Two list cards for the System Info page that only appear when there is something to report: **Low batteries** (members of the battery group that are `ON`, named from the `display` metadata `{device, location}`) and **Offline devices** (Thing status switches that are `OFF`; devices with `offlineExpected` metadata are hidden). Group data is fetched once per page load.
+Three list cards for the System Info page that only appear when there is something to report: **Low batteries** (members of the battery group that are `ON`, named from the `display` metadata `{device, location}`), **Firmware updates** (members of the firmware group that are `ON`; `display` metadata `{device, location, updateVia}`, `updateVia` shown at the right) and **Offline devices** (Thing status switches that are `OFF`; devices with `offlineExpected` metadata are hidden). Group data is fetched once per page load.
 
 ## Props
 | Prop | Required | Default | Description |
 |---|---|---|---|
 | `batteryGroup` | No | `gBatteryWarnings` | Group of low-battery Switch items (ON = low); metadata 'display' {device, location} gives the names. |
+| `firmwareGroup` | No | `gFirmwareUpdates` | Group of firmware-update Switch items (ON = update available); metadata 'display' {device, location, updateVia} gives the rows. |
 | `thingsGroup` | No | `gThingWarnings` | Group of Thing status Switch items (OFF = offline); metadata 'offlineExpected' hides expected-offline devices. |
 
 ## Changelog
+
+### Version 1.2.0
+
+- New **Firmware updates** list for the new prop `firmwareGroup` (default `gFirmwareUpdates`): device, location and where to install the update
 
 ### Version 1.1.1
 
